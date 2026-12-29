@@ -45,26 +45,6 @@
     window.location.assign('https://wa.me/5511934733404?text='+encodeURIComponent(text));
   });
 
-  // Manual showcase: the first illustration remains visible without JavaScript.
-  var controls=document.getElementById('heroControls');
-  if(controls){
-    var slides=Array.from(document.querySelectorAll('.hero-slide'));
-    var position=document.getElementById('heroPosition');
-    var name=document.getElementById('heroName');
-    var selected=0;
-    function showSlide(index){
-      selected=(index+slides.length)%slides.length;
-      slides.forEach(function(slide,i){slide.hidden=i!==selected;});
-      position.textContent=(selected+1)+' / '+slides.length;
-      name.textContent=' · '+slides[selected].dataset.title;
-    }
-    if(slides.length>1){
-      document.getElementById('heroPrev').addEventListener('click',function(){showSlide(selected-1);});
-      document.getElementById('heroNext').addEventListener('click',function(){showSlide(selected+1);});
-      showSlide(0);
-      controls.hidden=false;
-    }
-  }
   document.getElementById('year').textContent=new Date().getFullYear();
 
   if('IntersectionObserver' in window){

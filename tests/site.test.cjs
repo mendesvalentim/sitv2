@@ -47,14 +47,10 @@ test('form does not create a WhatsApp draft without an explicit selection',()=>{
   els.quoteForm.handlers.submit({preventDefault(){}});
   assert.equal(readUrl(),undefined);
 });
-test('hero showcase preserves the first screen and has manual controls',()=>{
+test('opening retains original dashboard and projects are static cards',()=>{
   const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-  assert.match(html,/<div class="hero-controls" id="heroControls" hidden>/);
-  assert.equal((html.match(/class="hero-slide"/g)||[]).length,5);
-  assert.match(html,/id="hero-gado" data-title="Gerencia Gado" aria-hidden="true">/);
-  for(const id of ['campo','futuro','portal','crm']){
-    assert.match(html,new RegExp('id="hero-'+id+'"[^>]+hidden>'));
-  }
+  assert.match(html,/Gerencia Gado · ilustração/);
+  assert.doesNotMatch(html,/heroControls|caseNavigation|aria-roledescription="carrossel"/);
   assert.equal((html.match(/class="product case-card"/g)||[]).length,2);
   assert.match(html,/<select id="fType" required>\s*<option value="" disabled selected>/);
 });
