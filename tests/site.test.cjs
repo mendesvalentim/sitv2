@@ -19,7 +19,7 @@ function setup(){
   faq.querySelector=()=>q;
   let url;
   const window={scrollY:0,innerWidth:390,handlers:{},addEventListener(k,f){this.handlers[k]=f},location:{assign(x){url=x}}};
-  const document=Object.assign(doc,{getElementById:id=>els[id],querySelectorAll:s=>s==='.faq-item'?[faq]:[rev]});
+  const document=Object.assign(doc,{getElementById:id=>els[id],querySelector:()=>null,querySelectorAll:s=>s==='.faq-item'?[faq]:[rev]});
   vm.runInNewContext(fs.readFileSync(path.join(root,'assets/site.js'),'utf8'),{window,document,Date,encodeURIComponent});
   return {els,link,faq,q,window,document,readUrl:()=>url};
 }
@@ -39,4 +39,21 @@ test('proposal builds encoded WhatsApp link, does not send a message',()=>{
   let prevented=false;els.quoteForm.handlers.submit({preventDefault(){prevented=true}});
   const url=new URL(readUrl());assert.equal(prevented,true);assert.equal(url.origin,'https://wa.me');assert.equal(url.pathname,'/5511934733404');
   assert.equal(url.searchParams.get('text'),'Olá! Meu nome é João & Maria. Vim pelo site da V2 Tecnologia e tenho interesse em: Aplicativo.\n\nCafé? Teste #1');
+});
+
+test('form does not create a WhatsApp draft without an explicit selection',()=>{
+  const {els,readUrl}=setup();
+  els.fName.value='Pessoa Teste';els.fType.value='';
+  els.quoteForm.handlers.submit({preventDefault(){}});
+  assert.equal(readUrl(),undefined);
+});
+test('projects are available without JavaScript and launch manual carousel',()=>{
+  const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+  assert.match(html,/<div class="case-navigation" id="caseNavigation" hidden>/);
+  assert.equal((html.match(/class="case-slide"/g)||[]).length,3);
+  for(const id of ['campo','futuro','eficaz']){
+    assert.match(html,new RegExp('aria-controls="case-'+id+'"'));
+    assert.match(html,new RegExp('id="case-'+id+'"'));
+  }
+  assert.match(html,/<select id="fType" required>\s*<option value="" disabled selected>/);
 });
