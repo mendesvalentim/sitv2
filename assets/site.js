@@ -33,12 +33,24 @@
     });
   });
 
+  document.querySelectorAll('[data-service]').forEach(function(link){
+    link.addEventListener('click',function(){
+      document.getElementById('fType').value=link.dataset.service;
+    });
+  });
+  var nameInput=document.getElementById('fName');
+  nameInput.addEventListener('input',function(){ nameInput.setCustomValidity(''); });
   document.getElementById('quoteForm').addEventListener('submit',function(e){
     e.preventDefault();
-    var name=document.getElementById('fName').value.trim();
+    var name=nameInput.value.trim();
+    if(!name){
+      nameInput.setCustomValidity('Informe seu nome para continuar.');
+      nameInput.reportValidity();
+      return;
+    }
     var type=document.getElementById('fType').value;
     var msg=document.getElementById('fMsg').value.trim();
-    var text='Olá! Meu nome é '+(name||'...')+'. Vim pelo site da V2 Tecnologia e tenho interesse em: '+type+'.';
+    var text='Olá! Meu nome é '+name+'. Vim pelo site da V2 Tecnologia e tenho interesse em: '+type+'.';
     if(msg) text+='\n\n'+msg;
     // Same-tab navigation avoids popup blockers; WhatsApp still requires confirmation.
     window.location.assign('https://wa.me/5511934733404?text='+encodeURIComponent(text));
@@ -57,3 +69,5 @@
     document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
   }
 })();
+
+
