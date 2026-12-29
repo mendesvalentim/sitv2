@@ -47,13 +47,14 @@ test('form does not create a WhatsApp draft without an explicit selection',()=>{
   els.quoteForm.handlers.submit({preventDefault(){}});
   assert.equal(readUrl(),undefined);
 });
-test('projects are available without JavaScript and launch manual carousel',()=>{
+test('hero showcase preserves the first screen and has manual controls',()=>{
   const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-  assert.match(html,/<div class="case-navigation" id="caseNavigation" hidden>/);
-  assert.equal((html.match(/class="case-slide"/g)||[]).length,3);
-  for(const id of ['campo','futuro','eficaz']){
-    assert.match(html,new RegExp('aria-controls="case-'+id+'"'));
-    assert.match(html,new RegExp('id="case-'+id+'"'));
+  assert.match(html,/<div class="hero-controls" id="heroControls" hidden>/);
+  assert.equal((html.match(/class="hero-slide"/g)||[]).length,5);
+  assert.match(html,/id="hero-gado" data-title="Gerencia Gado" aria-hidden="true">/);
+  for(const id of ['campo','futuro','portal','crm']){
+    assert.match(html,new RegExp('id="hero-'+id+'"[^>]+hidden>'));
   }
+  assert.equal((html.match(/class="product case-card"/g)||[]).length,2);
   assert.match(html,/<select id="fType" required>\s*<option value="" disabled selected>/);
 });

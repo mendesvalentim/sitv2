@@ -82,11 +82,20 @@
       </div>
     </div>
 
-    <div class="mock" aria-hidden="true">
-      <div class="float-chip chip-b">
+    <div class="mock hero-showcase" role="region" aria-label="Conheça as soluções da V2" aria-roledescription="carrossel">
+      <div class="showcase-toolbar">
+      <div class="hero-controls" id="heroControls" hidden>
+        <button type="button" id="heroPrev" aria-label="Tela anterior"><span aria-hidden="true">‹</span></button>
+        <span class="hero-counter" id="heroCounter" aria-live="polite" aria-atomic="true"><span id="heroPosition">1 / 5</span><span class="sr-only" id="heroName"> · Gerencia Gado</span></span>
+        <button type="button" id="heroNext" aria-label="Próxima tela"><span aria-hidden="true">›</span></button>
+      </div>
+        <div aria-hidden="true" class="showcase-top"><div class="float-chip chip-b">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
         <span>Atendimento no WhatsApp<small>Contato direto com a V2</small></span>
+      </div></div>
       </div>
+      <div class="hero-slide-deck" id="heroSlides">
+        <div class="hero-slide" id="hero-gado" data-title="Gerencia Gado" aria-hidden="true">
       <div class="browser">
         <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">Gerencia Gado · ilustração</span></div>
         <div class="dash">
@@ -117,6 +126,61 @@
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v14M7.5 5v14M11 5v14M14.5 5v10M18 5v14M21 5v14"/></svg></span>
         <span>Pesagem no curral<small>Brinco, peso e ganho diário</small></span>
       </div>
+    </div>
+        <div class="hero-slide" id="hero-campo" data-title="Campo + Campo Mobile" aria-hidden="true" hidden>
+      <div class="browser">
+        <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">Campo + Campo Mobile · ilustração</span></div>
+        <div class="dash showcase-dash">
+          <div class="dash-side"><div class="logo-mini">Campo <b>Portal</b></div><a class=on>Visão geral</a><a>Coletas</a><a>Parcelas</a><a>Exportação</a></div>
+          <div class="dash-main">
+            <div class="dash-head"><h4>Monitoramento ambiental</h4><span>APP / RL</span></div>
+            <div class="screen-tiles"><div class="screen-tile"><strong>Coletas</strong><small>Sincronizadas</small></div><div class="screen-tile"><strong>Parcelas</strong><small>Monitoramento</small></div></div><div class="screen-list"><div class="screen-row"><span><strong>Coleta de campo</strong><small>Registro de vegetação</small></span><span class="screen-state">GPS</span></div><div class="screen-row"><span><strong>Regenerantes</strong><small>Espécies e quantidade</small></span><span class="screen-state">Offline</span></div><div class="screen-row"><span><strong>Exportar relatório</strong><small>Planilha oficial</small></span><span class="screen-state">Excel</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="float-chip chip-a"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><span>Campo Mobile<small>Coletas em campo, mesmo offline</small></span></div>
+    </div>
+        <div class="hero-slide" id="hero-futuro" data-title="Projeto Futuro" aria-hidden="true" hidden>
+      <div class="browser">
+        <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">Projeto Futuro · ilustração</span></div>
+        <div class="dash showcase-dash">
+          <div class="dash-side"><div class="logo-mini">Projeto <b>Futuro</b></div><a class=on>Visão geral</a><a>Turmas e aulas</a><a>Financeiro</a><a>Portal dos pais</a></div>
+          <div class="dash-main">
+            <div class="dash-head"><h4>Gestão do projeto</h4><span>Online</span></div>
+            <div class="screen-tiles"><div class="screen-tile"><strong>Turmas</strong><small>Aulas e horários</small></div><div class="screen-tile"><strong>Financeiro</strong><small>Controle de recursos</small></div></div><div class="screen-list"><div class="screen-row"><span><strong>Agenda</strong><small>Atividades das turmas</small></span><span class="screen-state">Aulas</span></div><div class="screen-row"><span><strong>Portal dos pais</strong><small>Informações dos filhos</small></span><span class="screen-state">Acesso</span></div><div class="screen-row"><span><strong>Prestação de contas</strong><small>Organização financeira</small></span><span class="screen-state">Gestão</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="float-chip chip-a"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><span>Gestão e educação<small>Turmas, famílias e recursos</small></span></div>
+    </div>
+        <div class="hero-slide" id="hero-portal" data-title="Portal do Cliente" aria-hidden="true" hidden>
+      <div class="browser">
+        <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">Portal do Cliente · ilustração</span></div>
+        <div class="dash showcase-dash">
+          <div class="dash-side"><div class="logo-mini">Portal do <b>Cliente</b></div><a class=on>Início</a><a>Documentos</a><a>Solicitações</a><a>Histórico</a></div>
+          <div class="dash-main">
+            <div class="dash-head"><h4>Área do cliente</h4><span>Online</span></div>
+            <div class="screen-tiles"><div class="screen-tile"><strong>Documentos</strong><small>Acesso centralizado</small></div><div class="screen-tile"><strong>Solicitações</strong><small>Acompanhamento</small></div></div><div class="screen-list"><div class="screen-row"><span><strong>Documentos e arquivos</strong><small>Organizados por atendimento</small></span><span class="screen-state">Disponíveis</span></div><div class="screen-row"><span><strong>Solicitação</strong><small>Acompanhar situação</small></span><span class="screen-state">Histórico</span></div><div class="screen-row"><span><strong>Área exclusiva</strong><small>Acesso pelo celular</small></span><span class="screen-state">Seguro</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="float-chip chip-a"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><span>Portal do Cliente<small>Documentos e relacionamento</small></span></div>
+    </div>
+        <div class="hero-slide" id="hero-crm" data-title="CRM Agro" aria-hidden="true" hidden>
+      <div class="browser">
+        <div class="browser-bar"><i></i><i></i><i></i><span class="browser-url">CRM Agro · ilustração</span></div>
+        <div class="dash showcase-dash">
+          <div class="dash-side"><div class="logo-mini">CRM <b>Agro</b></div><a class=on>Agenda</a><a>Clientes</a><a>Compromissos</a><a>Lembretes</a></div>
+          <div class="dash-main">
+            <div class="dash-head"><h4>Agenda e relacionamento</h4><span>Online</span></div>
+            <div class="screen-tiles"><div class="screen-tile"><strong>Agenda</strong><small>Compromissos</small></div><div class="screen-tile"><strong>Clientes</strong><small>Relacionamento</small></div></div><div class="screen-list"><div class="screen-row"><span><strong>Compromisso agendado</strong><small>Google Calendar</small></span><span class="screen-state">Agenda</span></div><div class="screen-row"><span><strong>Lembrete automático</strong><small>Notificações</small></span><span class="screen-state">WhatsApp</span></div><div class="screen-row"><span><strong>Histórico</strong><small>Comunicação organizada</small></span><span class="screen-state">CRM</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="float-chip chip-a"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><span>CRM Agro<small>Agenda e lembretes automáticos</small></span></div>
+    </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -168,7 +232,7 @@
         </div>
         <div class="product-body">
           <h3 id="portal-cliente">Portal do Cliente</h3>
-          <p>Uma área exclusiva para o seu cliente acompanhar tudo com a sua empresa, sem depender de ligação e mensagem perdida.</p>
+          <p>Uma área exclusiva para o seu cliente acompanhar tudo com a sua empresa, sem depender de ligação e mensagem perdida. Em uso pela <a class="client-credit" href="https://eficazdrones.com.br/" target="_blank" rel="noopener">Eficaz Drones</a>.</p>
           <ul class="feat">
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Acesso seguro, com a identidade da sua empresa</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Documentos, solicitações e histórico em um só lugar</li>
@@ -212,21 +276,8 @@
       <h2>Soluções reais, histórias reais</h2>
       <p>Conheça como a V2 aplica tecnologia em diferentes operações, do trabalho em campo à gestão e ao relacionamento com clientes.</p>
     </div>
-    <div class="case-carousel" role="region" aria-label="Portfólio de projetos" aria-roledescription="carrossel">
-      <div class="case-navigation" id="caseNavigation" hidden>
-        <div class="case-selectors" role="group" aria-label="Escolher projeto">
-          <button type="button" class="case-selector" data-case="0" aria-controls="case-campo" aria-pressed="true">Restauragro</button>
-          <button type="button" class="case-selector" data-case="1" aria-controls="case-futuro" aria-pressed="false">Projeto Futuro</button>
-          <button type="button" class="case-selector" data-case="2" aria-controls="case-eficaz" aria-pressed="false">Eficaz Drones</button>
-        </div>
-        <div class="case-controls" role="group" aria-label="Navegar entre projetos">
-          <button type="button" class="case-arrow" id="casePrev" aria-label="Projeto anterior"><span aria-hidden="true">‹</span></button>
-          <span class="case-count" id="caseCount" aria-live="polite" aria-atomic="true">1 / 3</span>
-          <button type="button" class="case-arrow" id="caseNext" aria-label="Próximo projeto"><span aria-hidden="true">›</span></button>
-        </div>
-      </div>
-      <div class="case-deck">
-      <article class="case-slide" id="case-campo" aria-labelledby="title-campo">
+    <div class="cases case-cards">
+      <article class="product case-card" id="case-campo" aria-labelledby="title-campo">
         <div class="product-visual case-visual pv-campo" aria-hidden="true">
           <span class="demo-label">Ilustração</span>
           <div class="phone-row">
@@ -247,7 +298,7 @@
             </div>
           </div>
         </div>
-        <div class="case-copy">
+        <div class="product-body case-copy">
           <div class="case-tags"><span class="gold">Meio ambiente</span></div>
           <p class="case-client">Restauragro</p>
           <h3 id="title-campo">Campo + Campo Mobile</h3>
@@ -267,7 +318,7 @@
           </div>
         </div>
       </article>
-      <article class="case-slide" id="case-futuro" aria-labelledby="title-futuro">
+      <article class="product case-card" id="case-futuro" aria-labelledby="title-futuro">
         <div class="product-visual case-visual pv-futuro" aria-hidden="true">
           <span class="demo-label">Ilustração</span>
           <div class="mini">
@@ -278,7 +329,7 @@
             <div class="progress"><i style="width:90%"></i></div>
           </div>
         </div>
-        <div class="case-copy">
+        <div class="product-body case-copy">
           <div class="case-tags"><span class="gold">Educação e impacto social</span></div>
           <p class="case-client">Projeto Futuro · Alta Floresta/MT</p>
           <h3 id="title-futuro">Gestão do Projeto Futuro</h3>
@@ -291,28 +342,6 @@
           </div>
         </div>
       </article>
-      <article class="case-slide" id="case-eficaz" aria-labelledby="title-eficaz">
-        <div class="product-visual case-visual pv-portal" aria-hidden="true">
-          <span class="demo-label">Ilustração</span>
-          <div class="mini">
-            <h6>Área do cliente <span>Online</span></h6>
-            <div class="mini-row"><span class="dot" style="background:#124e7e"></span>Documentos e arquivos<small>disponíveis</small></div>
-            <div class="mini-row"><span class="dot" style="background:#1fa855"></span>Solicitação respondida<small>hoje</small></div>
-            <div class="mini-row"><span class="dot" style="background:#c9a24b"></span>Acompanhamento<small>em tempo real</small></div>
-            <div class="progress"><i style="width:88%"></i></div>
-          </div>
-        </div>
-        <div class="case-copy">
-          <div class="case-tags"><span class="gold">Atendimento ao cliente</span></div>
-          <p class="case-client">Eficaz Drones</p>
-          <h3 id="title-eficaz">Portal do Cliente</h3>
-          <p class="case-description">Uma área digital exclusiva para aproximar a empresa de seus clientes, centralizando documentos, solicitações e informações de atendimento.</p>
-          <ul class="feat case-benefits"><li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Acesso seguro com identidade da empresa</li><li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Documentos e histórico em um só lugar</li><li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Acesso pelo computador e pelo celular</li></ul>
-
-          <div class="card-actions"><a class="btn btn-outline" href="https://wa.me/5511934733404?text=Ol%C3%A1!%20Quero%20conhecer%20o%20Portal%20do%20Cliente." target="_blank" rel="noopener">Quero algo assim</a><a class="btn btn-client" href="https://eficazdrones.com.br/" target="_blank" rel="noopener">Conheça a Eficaz Drones ↗</a></div>
-        </div>
-      </article>
-      </div>
     </div>
   </div>
 </section>

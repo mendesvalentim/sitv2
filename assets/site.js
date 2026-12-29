@@ -45,27 +45,24 @@
     window.location.assign('https://wa.me/5511934733404?text='+encodeURIComponent(text));
   });
 
-  // Cases: progressive enhancement; without JS every project remains readable.
-  var nav=document.getElementById('caseNavigation');
-  if(nav){
-    var slides=Array.from(document.querySelectorAll('.case-slide'));
-    var selectors=Array.from(nav.querySelectorAll('[data-case]'));
-    var count=document.getElementById('caseCount');
+  // Manual showcase: the first illustration remains visible without JavaScript.
+  var controls=document.getElementById('heroControls');
+  if(controls){
+    var slides=Array.from(document.querySelectorAll('.hero-slide'));
+    var position=document.getElementById('heroPosition');
+    var name=document.getElementById('heroName');
     var selected=0;
-    function showCase(index){
+    function showSlide(index){
       selected=(index+slides.length)%slides.length;
       slides.forEach(function(slide,i){slide.hidden=i!==selected;});
-      selectors.forEach(function(button,i){button.setAttribute('aria-pressed',String(i===selected));});
-      count.textContent=(selected+1)+' / '+slides.length;
+      position.textContent=(selected+1)+' / '+slides.length;
+      name.textContent=' · '+slides[selected].dataset.title;
     }
-    if(slides.length && slides.length===selectors.length){
-      selectors.forEach(function(button,i){
-        button.addEventListener('click',function(){showCase(i);});
-      });
-      document.getElementById('casePrev').addEventListener('click',function(){showCase(selected-1);});
-      document.getElementById('caseNext').addEventListener('click',function(){showCase(selected+1);});
-      showCase(0);
-      nav.hidden=false;
+    if(slides.length>1){
+      document.getElementById('heroPrev').addEventListener('click',function(){showSlide(selected-1);});
+      document.getElementById('heroNext').addEventListener('click',function(){showSlide(selected+1);});
+      showSlide(0);
+      controls.hidden=false;
     }
   }
   document.getElementById('year').textContent=new Date().getFullYear();
